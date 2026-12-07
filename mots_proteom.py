@@ -1,6 +1,7 @@
-def lire_mots (english-common-words) :
+import gzip
+def lire_mots (fichier) :
     mots = []
-    with open(english-common-words, "r") as f:
+    with open(fichier, "r") as f:
         for line in f:
             mot = line.strip().upper()
             if len(mot) >= 3:
@@ -11,3 +12,21 @@ def lire_mots (english-common-words) :
 mots = lire_mots("english-common-words.txt")
 print(len(mots))
 print(mots[:10])
+
+def lire_sequence(fichier):
+    sequence = {}
+    with gzip.open(fichier, "rt", encoding="utf-8") as f:
+        for line in f:
+            line = line.strip()
+            if line.startswith(">"):
+                identifiant = line.split("|")[1]
+                sequence[identifiant] = ""
+            else:
+                sequence[identifiant] += line
+    return sequence
+
+sequence = lire_sequence("human-proteome.fasta.gz")     
+print(len(sequence))
+print(sequence["O95139"])
+
+
